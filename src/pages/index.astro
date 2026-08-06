@@ -1,17 +1,26 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RestaurantSchema from '../components/RestaurantSchema.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Menu from '../components/Menu.astro';
+import Locations from '../components/Locations.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>El Pijo | Restaurante Español en Querétaro</title>
-  </head>
-  <body class="min-h-screen flex items-center justify-center bg-neutral-950 text-neutral-100">
-    <main class="text-center px-6">
-      <h1 class="text-3xl font-semibold">El Pijo</h1>
-      <p class="mt-2 text-neutral-400">Sitio en construcción.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  title="El Pijo Taberna de Barrio | Restaurante Español en Querétaro"
+  description="El Pijo Taberna de Barrio: restaurante-bar español en Querétaro con tres sucursales — Jurica, Campestre y Campanario. Tapeo español contemporáneo, tapas, raciones y coctelería en un ambiente cálido de taberna de barrio. Reserva en línea."
+  path="/"
+>
+  <RestaurantSchema slot="head" />
+  <Navbar />
+  <main>
+    <Hero />
+    <Nosotros />
+    <Menu />
+    <Locations />
+  </main>
+  <Footer />
+</BaseLayout>

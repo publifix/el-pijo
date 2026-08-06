@@ -1,0 +1,104 @@
+---
+import { LOCATIONS } from '../data/locations';
+
+interface Props {
+  id: string;
+  label?: string;
+  align?: 'left' | 'right';
+  variant?: 'primary' | 'secondary';
+}
+
+const { id, label = 'Reservar Mesa', align = 'right', variant = 'primary' } = Astro.props;
+const btnClass = variant === 'primary' ? 'btn btn-primary' : 'btn btn-secondary';
+---
+
+<details class="reserve-menu group relative" id={id}>
+  <summary class={`${btnClass} cursor-pointer list-none select-none`} aria-haspopup="true">
+    {label}
+    <svg
+      width="10"
+      height="6"
+      viewBox="0 0 10 6"
+      fill="none"
+      class="transition-transform duration-300 group-open:rotate-180"
+      aria-hidden="true"
+    >
+      <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+  </summary>
+  <div
+    class={`reserve-panel absolute z-50 mt-2 w-72 border border-stone/15 bg-carbon shadow-2xl ${align === 'right' ? 'right-0' : 'left-0'}`}
+  >
+    <p class="eyebrow px-5 pt-4">Elige tu sucursal</p>
+    <ul class="py-2">
+      {
+        LOCATIONS.map((loc) => (
+          <li>
+            <a
+              href={loc.opentableUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between gap-3 px-5 py-3 text-sm text-stone/90 transition-colors duration-200 hover:bg-graphite hover:text-amber"
+            >
+              <span>
+                <span class="block font-medium">{loc.shortName}</span>
+                <span class="block text-xs text-stone/50">{loc.addressLines[0]}</span>
+              </span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M7 17L17 7M17 7H9M17 7V15"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</details>
+
+<script>
+  // Close any open reserve-menu <details> when clicking outside or opening another one.
+  const menus = document.querySelectorAll<HTMLDetailsElement>('.reserve-menu');
+
+  document.addEventListener('click', (e) => {
+    menus.forEach((menu) => {
+      if (!menu.contains(e.target as Node)) menu.removeAttribute('open');
+    });
+  });
+
+  menus.forEach((menu) => {
+    menu.addEventListener('toggle', () => {
+      if (menu.open) {
+        menus.forEach((other) => {
+          if (other !== menu) other.removeAttribute('open');
+        });
+      }
+    });
+  });
+</script>
+
+<style>
+  .reserve-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .reserve-panel {
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition:
+      opacity 220ms var(--ease-editorial),
+      transform 220ms var(--ease-editorial);
+  }
+
+  .reserve-menu[open] .reserve-panel {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+</style>

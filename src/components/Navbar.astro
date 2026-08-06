@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logo-pj-monogram.png';
+import ReserveMenu from './ReserveMenu.astro';
+
+const links = [
+  { href: '#nosotros', label: 'Nosotros' },
+  { href: '#menu', label: 'Menú' },
+  { href: '#ubicaciones', label: 'Ubicaciones' },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-50 bg-carbon/95 backdrop-blur-sm border-b border-white/5">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 md:px-8" aria-label="Navegación principal">
+    <a href="#top" class="flex items-center gap-3" aria-label="El Pijo Taberna de Barrio — inicio">
+      <Image src={logo} alt="" role="presentation" width={44} height={44} loading="eager" class="h-10 w-10 md:h-11 md:w-11" />
+      <span class="hidden sm:flex flex-col leading-none">
+        <span class="font-display text-lg text-stone" style="font-variation-settings: 'opsz' 30;">El Pijo</span>
+        <span class="eyebrow !text-[10px] !tracking-[0.2em] text-stone/60">Taberna de Barrio</span>
+      </span>
+    </a>
+
+    <ul class="hidden md:flex items-center gap-8">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} class="nav-link">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="hidden md:block">
+      <ReserveMenu id="reserve-nav" label="Reservar Mesa" />
+    </div>
+
+    <button
+      id="menu-toggle"
+      class="md:hidden inline-flex flex-col items-center justify-center gap-1.5 p-2"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="h-px w-6 bg-stone transition-transform duration-300" data-bar="1"></span>
+      <span class="h-px w-6 bg-stone transition-opacity duration-300" data-bar="2"></span>
+      <span class="h-px w-6 bg-stone transition-transform duration-300" data-bar="3"></span>
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="md:hidden hidden border-t border-white/5 bg-carbon px-5 pb-6 pt-4">
+    <ul class="flex flex-col gap-5">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} class="nav-link block text-base">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-5">
+      <ReserveMenu id="reserve-mobile" label="Reservar Mesa" align="left" />
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const bar1 = toggle?.querySelector('[data-bar="1"]');
+  const bar2 = toggle?.querySelector('[data-bar="2"]');
+  const bar3 = toggle?.querySelector('[data-bar="3"]');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    menu?.classList.toggle('hidden');
+    bar1?.classList.toggle('rotate-45');
+    bar1?.classList.toggle('translate-y-[7px]');
+    bar2?.classList.toggle('opacity-0');
+    bar3?.classList.toggle('-rotate-45');
+    bar3?.classList.toggle('-translate-y-[7px]');
+  });
+
+  menu?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      toggle?.setAttribute('aria-expanded', 'false');
+    })
+  );
+</script>

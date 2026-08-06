@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title = 'El Pijo Taberna de Barrio | Restaurante Español en Querétaro',
+  description = 'El Pijo Taberna de Barrio: restaurante-bar español en Querétaro con tres sucursales (Jurica, Campestre y Campanario). Tapeo español contemporáneo, tapas, raciones y coctelería en un ambiente cálido de barrio.',
+  path = '',
+} = Astro.props;
+
+// SITE.url has no trailing slash (e.g. https://publifix.github.io/el-pijo) — build
+// absolute URLs by concatenation so the /el-pijo base path is never dropped
+// (new URL('/x', base) resolves against the origin root, discarding any base path).
+const canonicalURL = `${SITE.url}/${path}`.replace(/\/+$/, '/').replace(/([^:])\/\/+/g, '$1/');
+const ogImageURL = `${SITE.url}/og-image.jpg`;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const faviconURL = `${base}favicon-32.png`;
+const appleTouchIconURL = `${base}apple-touch-icon.png`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1B1B1A" />
+    <link rel="icon" type="image/png" sizes="32x32" href={faviconURL} />
+    <link rel="apple-touch-icon" href={appleTouchIconURL} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="taberna española Querétaro, tapas Querétaro, restaurante español Querétaro, El Pijo, tapeo Jurica, tapeo Campestre, tapeo Campanario, reservaciones restaurante Querétaro"
+    />
+    <meta name="author" content="El Pijo Taberna de Barrio" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="restaurant.restaurant" />
+    <meta property="og:site_name" content="El Pijo Taberna de Barrio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="es_MX" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && revealEls.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,171 @@
+---
+import { MENU, type MenuItem } from '../data/menu';
+
+const comidaCats = MENU.filter((c) => c.group === 'comida');
+const barCats = MENU.filter((c) => c.group === 'bar');
+
+function formatPrice(item: MenuItem) {
+  if (item.priceLabel) return item.priceLabel;
+  if (typeof item.price === 'number') return `$${item.price}`;
+  return '';
+}
+---
+
+<section id="menu" class="relative bg-carbon px-5 py-20 md:px-10 md:py-28 scroll-mt-16">
+  <div class="mx-auto max-w-4xl">
+    <header class="reveal text-center">
+      <p class="eyebrow mb-4">El Menú</p>
+      <h2>Carta de Tapeo</h2>
+      <p class="mx-auto mt-4 max-w-lg text-stone/70">
+        De la barra al plato principal, la carta completa de El Pijo — comida y bebidas, lista para explorar por
+        categoría.
+      </p>
+    </header>
+
+    <div class="reveal mt-10 flex justify-center gap-2" role="tablist" aria-label="Comida o Bar">
+      <button type="button" data-group-btn="comida" class="group-btn" aria-selected="true">Comida</button>
+      <button type="button" data-group-btn="bar" class="group-btn" aria-selected="false">Bar</button>
+    </div>
+
+    <nav class="reveal mt-6 -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0" aria-label="Categorías del menú">
+      <div class="flex w-max gap-2 md:w-full md:flex-wrap md:justify-center">
+        {
+          comidaCats.map((cat, i) => (
+            <button
+              type="button"
+              data-cat-btn={cat.id}
+              data-group={cat.group}
+              class="cat-tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+            >
+              {cat.label}
+            </button>
+          ))
+        }
+        {
+          barCats.map((cat) => (
+            <button type="button" data-cat-btn={cat.id} data-group={cat.group} class="cat-tab hidden" aria-selected="false">
+              {cat.label}
+            </button>
+          ))
+        }
+      </div>
+    </nav>
+
+    <div class="reveal mt-10">
+      {
+        MENU.map((cat, i) => (
+          <div data-panel={cat.id} data-group={cat.group} class={i === 0 ? 'menu-panel' : 'menu-panel hidden'}>
+            {cat.subgroups ? (
+              <div class="space-y-10">
+                {cat.subgroups.map((sg) => (
+                  <div>
+                    <h3 class="mb-3 text-amber !text-base tracking-wide">{sg.label}</h3>
+                    <ul>
+                      {sg.items.map((item) => (
+                        <li class="menu-row group/item underline-reveal relative flex items-baseline justify-between gap-4 border-b border-white/5 py-3">
+                          <div class="min-w-0 pr-4">
+                            <p class="font-medium text-stone transition-colors duration-300 group-hover/item:text-amber">
+                              {item.name}
+                            </p>
+                            {item.description && <p class="mt-0.5 text-[13px] leading-snug text-stone/55">{item.description}</p>}
+                          </div>
+                          <p class="font-price shrink-0 text-[17px] text-amber/90 transition-colors duration-300 group-hover/item:text-amber">
+                            {formatPrice(item)}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <ul>
+                {cat.items?.map((item) => (
+                  <li class="menu-row group/item underline-reveal relative flex items-baseline justify-between gap-4 border-b border-white/5 py-3">
+                    <div class="min-w-0 pr-4">
+                      <p class="font-medium text-stone transition-colors duration-300 group-hover/item:text-amber">{item.name}</p>
+                      {item.description && <p class="mt-0.5 text-[13px] leading-snug text-stone/55">{item.description}</p>}
+                    </div>
+                    <p class="font-price shrink-0 text-[17px] text-amber/90 transition-colors duration-300 group-hover/item:text-amber">
+                      {formatPrice(item)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .group-btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.5rem;
+    border: 1px solid rgba(232, 228, 221, 0.2);
+    color: var(--color-stone);
+    transition: all 300ms var(--ease-editorial);
+  }
+
+  .group-btn[aria-selected='true'] {
+    background-color: var(--color-amber);
+    border-color: var(--color-amber);
+    color: var(--color-carbon);
+  }
+
+  .cat-tab {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 0.5rem 1rem;
+    color: var(--color-stone);
+    opacity: 0.6;
+    border-bottom: 1px solid transparent;
+    transition: all 300ms var(--ease-editorial);
+  }
+
+  .cat-tab[aria-selected='true'] {
+    opacity: 1;
+    color: var(--color-amber);
+    border-color: var(--color-amber);
+  }
+
+  .cat-tab:hover {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const groupBtns = document.querySelectorAll<HTMLButtonElement>('[data-group-btn]');
+  const catBtns = document.querySelectorAll<HTMLButtonElement>('[data-cat-btn]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+
+  function selectGroup(group: string) {
+    groupBtns.forEach((btn) => btn.setAttribute('aria-selected', String(btn.dataset.groupBtn === group)));
+    let firstCatInGroup: string | null = null;
+    catBtns.forEach((btn) => {
+      const belongs = btn.dataset.group === group;
+      btn.classList.toggle('hidden', !belongs);
+      if (belongs && !firstCatInGroup) firstCatInGroup = btn.dataset.catBtn ?? null;
+    });
+    if (firstCatInGroup) selectCategory(firstCatInGroup);
+  }
+
+  function selectCategory(catId: string) {
+    catBtns.forEach((btn) => btn.setAttribute('aria-selected', String(btn.dataset.catBtn === catId)));
+    panels.forEach((panel) => panel.classList.toggle('hidden', panel.dataset.panel !== catId));
+  }
+
+  groupBtns.forEach((btn) => btn.addEventListener('click', () => selectGroup(btn.dataset.groupBtn!)));
+  catBtns.forEach((btn) => btn.addEventListener('click', () => selectCategory(btn.dataset.catBtn!)));
+</script>
