@@ -1,0 +1,30 @@
+---
+import { SITE } from '../data/site';
+import { LOCATIONS } from '../data/locations';
+
+const sameAs = [SITE.social.instagram, SITE.social.facebook].filter(Boolean);
+
+const graph = LOCATIONS.map((loc) => ({
+  '@context': 'https://schema.org',
+  '@type': ['Restaurant', 'BarOrPub'],
+  '@id': `${SITE.url}/#${loc.id}`,
+  name: loc.name,
+  image: `${SITE.url}/og-image.jpg`,
+  url: SITE.url,
+  telephone: SITE.whatsapp.international,
+  servesCuisine: ['Spanish', 'Tapas'],
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: loc.addressLines[0],
+    addressLocality: 'Querétaro',
+    addressRegion: 'Querétaro',
+    addressCountry: 'MX',
+  },
+  openingHoursSpecification: SITE.hoursSchema,
+  acceptsReservations: 'true',
+  ...(sameAs.length ? { sameAs } : {}),
+}));
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />

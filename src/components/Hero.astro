@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import hero1 from '../assets/images/pijo-hero-1.jpg';
+import hero2 from '../assets/images/pijo-hero-2.jpg';
+import hero3 from '../assets/images/pijo-hero-3.jpg';
+import hero4 from '../assets/images/pijo-hero-4.jpg';
+import ReserveMenu from './ReserveMenu.astro';
+
+const images = [
+  { src: hero1, alt: 'Chorizo a la sidra asturiana servido en la barra de El Pijo Taberna de Barrio, Querétaro' },
+  { src: hero2, alt: 'Arroz negro con alioli, platillo principal de la carta de tapeo español de El Pijo, Querétaro' },
+  { src: hero3, alt: 'Caldereta de mariscos y chistorra en cazuela de barro, cocina española de El Pijo, Querétaro' },
+  { src: hero4, alt: 'Tostada de atún estilo tapeo español servida en El Pijo Taberna de Barrio, Querétaro' },
+];
+---
+
+<section id="top" class="relative bg-carbon pt-14 md:pt-[68px]">
+  <!-- Mobile: carrusel horizontal -->
+  <div class="md:hidden flex h-[52vh] min-h-[340px] snap-x snap-mandatory overflow-x-auto scroll-smooth" role="region" aria-label="Galería de El Pijo Taberna de Barrio">
+    {
+      images.map((img) => (
+        <div class="relative h-full w-full flex-shrink-0 snap-center overflow-hidden">
+          <Image
+            src={img.src}
+            alt={img.alt}
+            widths={[480, 768]}
+            sizes="100vw"
+            loading="eager"
+            class="ken-burns h-full w-full object-cover"
+          />
+        </div>
+      ))
+    }
+  </div>
+
+  <!-- Desktop/tablet: mosaico asimétrico -->
+  <div class="hidden md:grid h-[82vh] min-h-[620px] max-h-[860px] grid-cols-[3fr_2fr] grid-rows-3 gap-[3px] bg-carbon">
+    <div class="relative row-span-3 overflow-hidden">
+      <Image
+        src={images[0].src}
+        alt={images[0].alt}
+        widths={[900, 1400, 1800]}
+        sizes="60vw"
+        loading="eager"
+        class="ken-burns h-full w-full object-cover"
+      />
+      <div
+        class="pointer-events-none absolute inset-0"
+        style="background: linear-gradient(0deg, rgba(27,27,26,0.92) 0%, rgba(27,27,26,0.55) 32%, rgba(27,27,26,0.05) 62%, rgba(27,27,26,0) 100%);"
+      >
+      </div>
+    </div>
+    {
+      images.slice(1).map((img) => (
+        <div class="relative overflow-hidden">
+          <Image
+            src={img.src}
+            alt={img.alt}
+            widths={[500, 700]}
+            sizes="40vw"
+            loading="lazy"
+            class="ken-burns h-full w-full object-cover"
+          />
+        </div>
+      ))
+    }
+  </div>
+
+  <!-- Contenido -->
+  <div class="relative md:absolute md:inset-x-0 md:bottom-0 md:z-10 px-5 pb-12 pt-8 md:px-10 md:pb-14 md:pt-0 md:w-[62%]">
+    <p class="reveal eyebrow mb-4">Querétaro · Jurica · Campestre · Campanario</p>
+    <h1 class="reveal max-w-xl">Taberna de barrio, alma cosmopolita.</h1>
+    <p class="reveal mt-5 max-w-md text-stone/80 text-[16px] md:text-[17px] leading-relaxed">
+      Tapeo español contemporáneo, raciones para compartir y la calidez de una bombilla colgante, en tres puntos de la
+      ciudad.
+    </p>
+    <div class="reveal mt-8 flex flex-wrap items-center gap-4">
+      <ReserveMenu id="reserve-hero" label="Reservar Mesa" align="left" />
+      <a href="#menu" class="btn btn-secondary">Ver Menú</a>
+    </div>
+  </div>
+</section>

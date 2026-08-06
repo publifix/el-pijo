@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import ambienteComensales from '../assets/images/pijo-12.jpg';
+import ambienteBarra from '../assets/images/pijo-11.jpg';
+import tablaPijo from '../assets/images/pijo-5.jpg';
+---
+
+<section id="nosotros" class="relative bg-carbon px-5 py-20 md:px-10 md:py-28 scroll-mt-16">
+  <div class="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center md:gap-16">
+    <div class="reveal order-2 md:order-1">
+      <p class="eyebrow mb-4">Nosotros</p>
+      <h2 class="max-w-md">La taberna de barrio, con alma cosmopolita.</h2>
+      <div class="mt-6 max-w-md space-y-4 text-stone/80 text-[16px] md:text-[17px] leading-relaxed">
+        <p>
+          En El Pijo convive la barra de siempre —jamón cortado a mano, sidra escanciada y la charla que se
+          alarga— con una cocina que mira a España sin perder el acento de Querétaro. Es tapeo cosmopolita: platos
+          para compartir, raciones generosas y esa luz cálida de bombilla colgante que invita a quedarse una copa
+          más.
+        </p>
+        <p>Tres direcciones, una misma taberna: Jurica, Campestre y Campanario comparten receta, ambiente y la misma bienvenida de barrio.</p>
+      </div>
+    </div>
+
+    <div class="reveal order-1 md:order-2 grid grid-cols-5 grid-rows-2 gap-3 h-[440px] md:h-[520px]">
+      <div class="relative col-span-3 row-span-2 overflow-hidden">
+        <Image
+          src={ambienteComensales}
+          alt="Comensales disfrutando tapeo y vino en el interior cálido de El Pijo Taberna de Barrio, Querétaro"
+          widths={[500, 800]}
+          sizes="(min-width: 768px) 30vw, 60vw"
+          loading="lazy"
+          class="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-105"
+        />
+      </div>
+      <div class="relative col-span-2 row-span-1 overflow-hidden">
+        <Image
+          src={ambienteBarra}
+          alt="Barra de madera con luces colgantes cálidas en El Pijo Taberna de Barrio, Querétaro"
+          widths={[360, 500]}
+          sizes="(min-width: 768px) 20vw, 40vw"
+          loading="lazy"
+          class="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-105"
+        />
+      </div>
+      <div class="relative col-span-2 row-span-1 overflow-hidden">
+        <Image
+          src={tablaPijo}
+          alt="Tabla de madera con sello El Pijo y jamón serrano, detalle de la taberna española en Querétaro"
+          widths={[360, 500]}
+          sizes="(min-width: 768px) 20vw, 40vw"
+          loading="lazy"
+          class="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-105"
+        />
+      </div>
+    </div>
+  </div>
+</section>
