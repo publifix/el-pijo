@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+
+# Node / Astro
+node_modules/
+dist/
+.astro/
+npm-debug.log*
